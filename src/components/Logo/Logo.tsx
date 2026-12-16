@@ -1,3 +1,6 @@
 import Link from 'next/link';
 import type { Locale } from '@/i18n/config';
-export default function Logo({locale}: {locale: Locale}) { return <Link className="wordmark" href={'/'+locale}>GRAVURA</Link>; }
+import styles from './Logo.module.scss';
+export default function Logo({locale}: {locale: Locale}) {
+ return <Link className={styles.wordmark} href={'/'+locale} aria-label={locale==='el'?'GRAVURA — Αρχική':'GRAVURA — Home'}>GRAVURA</Link>;
+}
