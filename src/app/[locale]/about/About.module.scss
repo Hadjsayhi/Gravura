@@ -21,3 +21,13 @@
  .philosophy h2 { grid-column:2; grid-row:1; align-self:end; }
  .philosophy p { grid-column:2; grid-row:2; align-self:start; }
 }
+
+.identity > *, .philosophy > * { min-width:0; }
+@media(max-width:767px) {
+ .signature { grid-row:auto; }
+ .title { font-size:clamp(2.35rem,10vw,4rem); }
+ .portrait { width:clamp(57%, 220px, 85%); }
+}
+@media(min-width:$break-tablet) and (max-width:1023px) {
+ .title { font-size:clamp(2.6rem,6vw,4.2rem); }
+}

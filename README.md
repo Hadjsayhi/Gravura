@@ -13,3 +13,6 @@ No commerce, CMS or backend.
 
 ## Motion design — approved Hybrid A + B
 Home cinematic film fade, editorial scroll reveals; About soft reveals; Contact soft entry; navigation hover transitions. Native CSS and IntersectionObserver only. Content remains visible without JavaScript; reduced-motion disables effects. Route entries animate independently, without blocking navigation. Live preview: https://gravura-preview.netlify.app (gravura-v2). Visual review pending.
+
+## Responsive refinement
+CSS refinements for narrow phones (320–479px), tablets (768–1023px), laptops and wide desktops. Desktop campaign retains 9:16 geometry; short landscape screens use a minimum hero height. Mobile remains full-width with cover cropping. Touch controls, grid shrink behavior, Greek contact headline and footer wrapping improved. Browser/device validation pending; no additional dependencies or hosting changes.

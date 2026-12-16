@@ -14,3 +14,19 @@
  .campaign { display:block; text-align:left; grid-row:span 2; align-self:center; }
  .controls { justify-content:flex-end; }
 }
+
+/* Keep portrait campaign geometry on larger screens; avoid cropping on short landscape displays. */
+.video { height: max(220px, calc(100svh - 132px)); }
+.bar { flex-wrap:wrap; min-height:48px; }
+.controls button, .bar a { min-height:44px; display:inline-flex; align-items:center; }
+@media(min-width:$break-tablet) {
+ .video { width:min(100%,56.25svh); height:100svh; object-fit:contain; }
+ .bar { min-height:0; }
+}
+@media(min-width:$break-tablet) and (max-height:600px) {
+ .hero { min-height:600px; }
+ .video { width:337.5px; height:600px; }
+}
+@media(max-width:359px) {
+ .bar { justify-content:center; column-gap:1rem; }
+}

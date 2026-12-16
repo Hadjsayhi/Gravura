@@ -3,3 +3,8 @@
 .site-footer nav { display:flex; gap:1rem; font-size:.75rem; text-transform:uppercase; }
 .site-footer a { text-decoration:none; }
 @media(min-width:$break-tablet) { header[data-home='true'] { position:absolute; top:0; left:0; right:0; background:transparent; } }
+
+@media(max-width:479px) {
+ .site-footer { align-items:flex-start; gap:1.25rem; }
+ .site-footer nav { flex-wrap:wrap; }
+}

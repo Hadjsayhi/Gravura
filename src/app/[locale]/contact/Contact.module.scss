@@ -17,3 +17,11 @@ a.channel:hover .value { text-decoration:underline; text-underline-offset:.25em;
 }
 :global(body:has(header[data-tone='dark'][data-home='false'])) { background:var(--color-ink); color:var(--color-ivory); }
 :global(body:has(header[data-tone='dark'][data-home='false']) .site-footer) { background:var(--color-ink); color:var(--color-ivory); border-top:0; }
+
+.channelName, .value { min-width:0; }
+@media(max-width:479px) {
+ .contact { padding-block:3rem 4rem; }
+ .contact h1 { font-size:clamp(2.5rem,13vw,4rem); margin-bottom:3rem; }
+ .channel { min-height:76px; gap:.75rem; }
+}
+:global(html[lang='el']) .contact h1 { font-size:clamp(2.2rem,7.5vw,7rem); overflow-wrap:break-word; }
