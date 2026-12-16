@@ -1,0 +1,14 @@
+@use 'tokens' as *;
+* { box-sizing: border-box; }
+body { margin: 0; background: $ivory; color: $ink; font-family: Arial, sans-serif; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+h1,h2,.wordmark { font-family: Georgia, serif; font-weight: 400; }
+.site-header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; padding:1.5rem clamp(1rem,4vw,4rem); }
+.site-header nav { display:flex; flex-wrap:wrap; gap:1rem; }
+.site-header a { text-decoration:none; }
+.wordmark { font-size:1.5rem; }
+.hero,.contact { background:$ink; color:$ivory; min-height:70svh; display:grid; align-content:center; justify-items:center; text-align:center; padding:2rem; }
+h1 { font-size:clamp(2.5rem,9vw,7rem); margin:0; }
+.editorial { padding:clamp(2rem,10vw,8rem); }
+.site-footer { padding:2rem; border-top:1px solid $concrete; }
