@@ -22,3 +22,6 @@ Original assets retained byte-for-byte. Hero uses preload none, skips automatic 
 
 ## Lossless media
 Production prebuild generates four WebP derivatives using the already locked Next.js sharp dependency, retains PNG originals, and checks decoded RGBA pixel equality before build. Picture sources retain PNG compatibility. MP4 originals remain unchanged; H.264/AAC already used. No paid image transformation service. Build logs provide actual byte counts.
+
+## SEO and accessibility
+Build #13 verified lossless pixels: 3052993 -> 1737004 bytes. Localized page metadata, canonical and hreflang, social previews using authentic imagery, sitemap and robots routes. Preview intentionally noindex until final launch; robots permits crawling so noindex can be read. Final domain and indexing approval pending. Skip target focusable, video controls labeled. Manual accessibility and browser audits pending.

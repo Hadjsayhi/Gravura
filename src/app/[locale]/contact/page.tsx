@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import { isLocale } from '@/i18n/config';
 import styles from './Contact.module.scss';
@@ -27,3 +28,5 @@ export default async function Page({params}: {params: Promise<{locale:string}>})
   <p className={styles.note}>{t.note}</p>
  </section>;
 }
+
+export async function generateMetadata({params}: {params: Promise<{locale:string}>}) { const {locale}=await params; if(!isLocale(locale)) notFound(); return pageMetadata(locale, '/contact'); }

@@ -16,5 +16,5 @@ export function generateStaticParams() { return locales.map(locale => ({ locale 
 export default async function Layout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
  const { locale } = await params;
  if (!isLocale(locale)) notFound();
- return <html lang={locale} className={`${bodoni.variable} ${inter.variable}`}><body><Navigation locale={locale}/><main id="main">{children}</main><MotionObserver/><Footer locale={locale}/></body></html>;
+ return <html lang={locale} className={`${bodoni.variable} ${inter.variable}`}><body><Navigation locale={locale}/><main id="main" tabIndex={-1}>{children}</main><MotionObserver/><Footer locale={locale}/></body></html>;
 }

@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { isLocale } from '@/i18n/config';
@@ -13,3 +14,5 @@ export default async function Page({params}: {params: Promise<{locale:string}>})
  <div data-reveal="editorial" className={styles.story}><p className={styles.label}>02 / STREET STORIES</p><EditorialImage src="/images/street-story.png" fallback="/images/legacy-story.jpg" alt={el?'Καλλιτεχνική φωτογραφία GRAVURA':'GRAVURA campaign photograph'} className={styles.storyImage}/><div className={styles.storyCopy}><h2>{el?'Φόρεσε την έκφρασή σου.':'Wear your expression.'}</h2><Link href={'/'+locale+'/about'}>{el?'ΣΧΕΤΙΚΑ ΜΕ ΤΗ GRAVURA':'ABOUT GRAVURA'} →</Link></div></div>
  </section></>;
 }
+
+export async function generateMetadata({params}: {params: Promise<{locale:string}>}) { const {locale}=await params; if(!isLocale(locale)) notFound(); return pageMetadata(locale, ''); }
