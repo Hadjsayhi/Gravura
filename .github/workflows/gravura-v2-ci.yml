@@ -10,22 +10,19 @@ jobs:
     if: github.ref == 'refs/heads/gravura-v2'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
       - name: Generate route types
         run: npx next typegen
       - name: TypeScript check
         run: npm run typecheck
       - name: Production build
         run: npm run build
-      - name: Preserve dependency lockfile
-        uses: actions/upload-artifact@v4
-        with:
-          name: gravura-package-lock
-          path: package-lock.json
