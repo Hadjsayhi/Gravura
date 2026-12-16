@@ -1,0 +1,23 @@
+@use '../../../styles/tokens' as *;
+.about { max-width: 1800px; margin-inline:auto; padding: clamp(2rem,4vw,4rem) var(--gutter) clamp(5rem,11vw,10rem); }
+.identity { display:grid; grid-template-columns:minmax(0,1fr); gap:1.5rem; }
+.label,.signature { color:var(--color-red); font-size:.75rem; margin:0; }
+.title { font-size:clamp(2.75rem,8vw,7rem); line-height:1.03; overflow-wrap:break-word; margin:0 0 .75rem; }
+.landscape { width:100%; aspect-ratio:3/2; object-fit:cover; }
+.intro,.philosophy p { font-size:clamp(1rem,1.65vw,1.35rem); line-height:1.45; max-width:37ch; margin:0; }
+.signature { grid-row:4; }
+.philosophy { display:grid; gap:1.5rem; margin-top:clamp(2rem,8vw,8rem); }
+.philosophy h2 { font-size:clamp(2rem,4.4vw,4rem); line-height:1.08; margin:0; max-width:21ch; }
+.portrait { width:57%; aspect-ratio: 9/14; object-fit:cover; }
+@media(min-width:$break-tablet) {
+ .identity { grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:5%; row-gap:1.25rem; align-items:start; }
+ .label { grid-column:1; grid-row:1; }
+ .title { grid-column:1; grid-row:2; font-size:clamp(3rem,7vw,7rem); }
+ .landscape { grid-column:2; grid-row:1/5; align-self:center; }
+ .intro { grid-column:1; grid-row:3; margin-top:clamp(1rem,3vw,3rem); }
+ .signature { grid-column:1; grid-row:4; }
+ .philosophy { grid-template-columns:minmax(0, 29fr) minmax(0, 63fr); column-gap:9%; row-gap:2rem; align-items:center; }
+ .portrait { grid-column:1; grid-row:1/3; width:100%; }
+ .philosophy h2 { grid-column:2; grid-row:1; align-self:end; }
+ .philosophy p { grid-column:2; grid-row:2; align-self:start; }
+}
