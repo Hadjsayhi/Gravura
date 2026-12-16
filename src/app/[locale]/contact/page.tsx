@@ -11,7 +11,7 @@ export default async function Page({params}: {params: Promise<{locale:string}>})
  const {locale}=await params;
  if(!isLocale(locale)) notFound();
  const t=content[locale];
- return <section className={styles.contact}>
+ return <section data-motion="soft" className={styles.contact}>
   <p className={styles.label}>{t.label}</p>
   <h1>{locale==='en'?<>Let’s <span>connect.</span></>:t.title}</h1>
   <div className={styles.channels}>

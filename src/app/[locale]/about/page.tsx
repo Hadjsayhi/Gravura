@@ -10,14 +10,14 @@ export default async function Page({params}: {params: Promise<{locale:string}>})
  if(!isLocale(locale)) notFound();
  const t=editorial[locale];
  return <article className={styles.about}>
-  <section className={styles.identity}>
+  <section data-motion="soft" className={styles.identity}>
    <p className={styles.label}>{t.label}</p>
    <h1 className={styles.title}>{t.title}</h1>
    <img className={styles.landscape} src="/images/editorial-04.png" alt={t.landscape} fetchPriority="high" decoding="async"/>
    <p className={styles.intro}>{t.intro}</p>
    <p className={styles.signature}>{t.signature}</p>
   </section>
-  <section className={styles.philosophy}>
+  <section data-reveal="soft" className={styles.philosophy}>
    <h2>{t.philosophy}</h2>
    <img className={styles.portrait} src="/images/street-story.png" alt={t.portrait} loading="lazy" decoding="async"/>
    <p>{t.detail}</p>

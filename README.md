@@ -10,3 +10,6 @@ Design: Cinematic First, Analog Ivory, Bodoni Moda + Inter, centered portrait vi
 Greek display glyphs use serif fallback where Bodoni Moda lacks coverage; visual approval pending.
 Design system: shared color, spacing, typography, breakpoint and motion tokens. Reduced motion supported.
 No commerce, CMS or backend.
+
+## Motion design — approved Hybrid A + B
+Home cinematic film fade, editorial scroll reveals; About soft reveals; Contact soft entry; navigation hover transitions. Native CSS and IntersectionObserver only. Content remains visible without JavaScript; reduced-motion disables effects. Route entries animate independently, without blocking navigation. Live preview: https://gravura-preview.netlify.app (gravura-v2). Visual review pending.

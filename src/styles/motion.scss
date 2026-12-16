@@ -1,0 +1,24 @@
+@keyframes gravura-soft {
+ from { opacity: .35; transform: translateY(8px); }
+ to { opacity: 1; transform: none; }
+}
+@keyframes gravura-film {
+ from { opacity: .15; }
+ to { opacity: 1; }
+}
+@keyframes gravura-editorial {
+ from { opacity: .45; transform: translateY(16px); }
+ to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+ [data-motion='soft'] { animation: gravura-soft 420ms var(--ease-editorial) both; }
+ [data-motion='film'] { animation: gravura-film 1100ms var(--ease-editorial) both; }
+ [data-reveal='editorial'][data-revealed='true'] { animation: gravura-editorial 850ms var(--ease-editorial) both; }
+ [data-reveal='soft'][data-revealed='true'] { animation: gravura-soft 600ms var(--ease-editorial) both; }
+ .site-header a { transition: opacity 180ms ease; }
+ @media (hover: hover) { .site-header a:hover { opacity: .7; } }
+ @media (max-width: 767px) {
+  [data-motion='film'] { animation-duration: 650ms; }
+  [data-reveal][data-revealed='true'] { animation: gravura-soft 420ms var(--ease-editorial) both; }
+ }
+}
