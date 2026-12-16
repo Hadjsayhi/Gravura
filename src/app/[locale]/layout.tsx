@@ -6,6 +6,7 @@ import { locales, isLocale } from '@/i18n/config';
 import Navigation from '@/components/Navigation/Navigation';
 import Footer from '@/components/Footer/Footer';
 import '@/styles/globals.scss';
+import '@/styles/home-shell.scss';
 const bodoni = Bodoni_Moda({ subsets: ['latin'], variable: '--font-bodoni', display: 'swap' });
 const inter = Inter({ subsets: ['latin', 'greek'], variable: '--font-inter', display: 'swap' });
 export const metadata: Metadata = { title: 'GRAVURA', description: 'Independent clothing brand' };

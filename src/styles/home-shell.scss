@@ -1,0 +1,5 @@
+@use 'tokens' as *;
+.site-footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; }
+.site-footer nav { display:flex; gap:1rem; font-size:.75rem; text-transform:uppercase; }
+.site-footer a { text-decoration:none; }
+@media(min-width:$break-tablet) { header[data-home='true'] { position:absolute; top:0; left:0; right:0; background:transparent; } }

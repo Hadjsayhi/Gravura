@@ -1,2 +1,17 @@
-import { copy, type Locale } from '@/i18n/config';
-export default function Hero({locale}: {locale: Locale}) { return <section className="hero"><h1>GRAVURA</h1><p>{copy[locale].intro}</p></section>; }
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import type { Locale } from '@/i18n/config';
+import styles from './Hero.module.scss';
+export default function Hero({locale}: {locale: Locale}) {
+ const video=useRef<HTMLVideoElement>(null);
+ const [playing,setPlaying]=useState(false);
+ const [muted,setMuted]=useState(true);
+ const [source,setSource]=useState('/videos/campaign-001.mp4');
+ const el=locale==='el';
+ useEffect(()=>{const v=video.current;if(v&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(()=>{});},[source]);
+ return <section className={styles.hero} aria-label="GRAVURA Campaign 001">
+ <h1 className={styles.sr}>GRAVURA</h1>
+ <video ref={video} className={styles.video} src={source} poster="/images/campaign-poster.jpg" muted={muted} loop playsInline preload="metadata" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>{if(source!=='/videos/legacy-hero.mp4')setSource('/videos/legacy-hero.mp4');}}/>
+ <div className={styles.bar}><span className={styles.campaign}>CAMPAIGN / 001</span><a href="#identity">{el?'ΕΞΕΡΕΥΝΗΣΗ':'SCROLL TO EXPLORE'} ↓</a><div className={styles.controls}><button onClick={()=>{const v=video.current;if(v){if(v.paused)v.play().catch(()=>{});else v.pause();}}}>{playing?(el?'ΠΑΥΣΗ':'PAUSE'):(el?'ΑΝΑΠΑΡΑΓΩΓΗ':'PLAY')}</button><span aria-hidden="true">/</span><button aria-pressed={!muted} onClick={()=>setMuted(m=>!m)}>{muted?(el?'ΗΧΟΣ OFF':'SOUND OFF'):(el?'ΗΧΟΣ ON':'SOUND ON')}</button></div></div>
+ </section>;
+}
