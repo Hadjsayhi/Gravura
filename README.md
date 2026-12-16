@@ -16,3 +16,6 @@ Home cinematic film fade, editorial scroll reveals; About soft reveals; Contact 
 
 ## Responsive refinement
 CSS refinements for narrow phones (320–479px), tablets (768–1023px), laptops and wide desktops. Desktop campaign retains 9:16 geometry; short landscape screens use a minimum hero height. Mobile remains full-width with cover cropping. Touch controls, grid shrink behavior, Greek contact headline and footer wrapping improved. Browser/device validation pending; no additional dependencies or hosting changes.
+
+## Performance & media — first pass
+Original assets retained byte-for-byte. Hero uses preload none, skips automatic playback when reduced motion or supported Save-Data preference is active, and uses the smaller original campaign 002 rather than the 31.84 MB legacy video on error. Manual playback remains available. No image transcoding or paid image service enabled. Browser network and visual measurements pending. Phase 04 implementation and CI passed (run 49874155891); visual QA remains open.
