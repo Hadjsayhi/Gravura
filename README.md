@@ -19,3 +19,6 @@ CSS refinements for narrow phones (320–479px), tablets (768–1023px), laptops
 
 ## Performance & media — first pass
 Original assets retained byte-for-byte. Hero uses preload none, skips automatic playback when reduced motion or supported Save-Data preference is active, and uses the smaller original campaign 002 rather than the 31.84 MB legacy video on error. Manual playback remains available. No image transcoding or paid image service enabled. Browser network and visual measurements pending. Phase 04 implementation and CI passed (run 49874155891); visual QA remains open.
+
+## Lossless media
+Production prebuild generates four WebP derivatives using the already locked Next.js sharp dependency, retains PNG originals, and checks decoded RGBA pixel equality before build. Picture sources retain PNG compatibility. MP4 originals remain unchanged; H.264/AAC already used. No paid image transformation service. Build logs provide actual byte counts.
