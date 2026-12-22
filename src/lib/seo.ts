@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 export const siteUrl = 'https://gravura-preview.netlify.app';
-export const routes = ['', '/about', '/contact'] as const;
+export const routes = ['', '/lookbook', '/about', '/contact'] as const;
 type Route = typeof routes[number];
 const copy = {
- en: { '': ['GRAVURA — Independent clothing brand','Art, streetwear and individual expression. Explore the GRAVURA campaign.'], '/about': ['About GRAVURA','Explore the connection between art, streetwear and individual expression.'], '/contact': ['Contact GRAVURA','Connect with GRAVURA for collaborations and enquiries.'] },
- el: { '': ['GRAVURA — Ανεξάρτητο brand ρούχων','Τέχνη, streetwear και προσωπική έκφραση. Ανακάλυψε την καμπάνια GRAVURA.'], '/about': ['Σχετικά με τη GRAVURA','Ανακάλυψε τη σύνδεση ανάμεσα στην τέχνη, το streetwear και την προσωπική έκφραση.'], '/contact': ['Επικοινωνία με τη GRAVURA','Επικοινώνησε με τη GRAVURA για συνεργασίες και ερωτήσεις.'] }
+ en: { '/lookbook': ['GRAVURA Lookbook','Explore the GRAVURA campaign and collection.'], '': ['GRAVURA — Independent clothing brand','Art, streetwear and individual expression. Explore the GRAVURA campaign.'], '/about': ['About GRAVURA','Explore the connection between art, streetwear and individual expression.'], '/contact': ['Contact GRAVURA','Connect with GRAVURA for collaborations and enquiries.'] },
+ el: { '/lookbook': ['GRAVURA Lookbook','Ανακάλυψε την καμπάνια και τη συλλογή GRAVURA.'], '': ['GRAVURA — Ανεξάρτητο brand ρούχων','Τέχνη, streetwear και προσωπική έκφραση. Ανακάλυψε την καμπάνια GRAVURA.'], '/about': ['Σχετικά με τη GRAVURA','Ανακάλυψε τη σύνδεση ανάμεσα στην τέχνη, το streetwear και την προσωπική έκφραση.'], '/contact': ['Επικοινωνία με τη GRAVURA','Επικοινώνησε με τη GRAVURA για συνεργασίες και ερωτήσεις.'] }
 } as const;
 export function pageMetadata(locale: 'en'|'el', route: Route): Metadata {
  const [title, description] = copy[locale][route];

@@ -13,7 +13,7 @@ export default function Navigation({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLElement>(null);
-  const links = [{ path: '', label: t.home }, { path: '/about', label: t.about }, { path: '/contact', label: t.contact }];
+  const links = [{ path: '', label: t.home }, { path: '/lookbook', label: 'LOOKBOOK' }, { path: '/about', label: t.about }, { path: '/contact', label: t.contact }];
   useEffect(() => { setOpen(false); }, [pathname]);
   useEffect(() => {
     if (!open) return;

@@ -25,3 +25,6 @@ Production prebuild generates four WebP derivatives using the already locked Nex
 
 ## SEO and accessibility
 Build #13 verified lossless pixels: 3052993 -> 1737004 bytes. Localized page metadata, canonical and hreflang, social previews using authentic imagery, sitemap and robots routes. Preview intentionally noindex until final launch; robots permits crawling so noindex can be read. Final domain and indexing approval pending. Skip target focusable, video controls labeled. Manual accessibility and browser audits pending.
+
+## Approved redesign — implementation pass 1
+Cinematic Identity across Home, Lookbook, About and Contact; Hybrid Editorial & Collection for Lookbook. Eight desktop/mobile mockups approved. Added bilingual Lookbook routes, navigation, Home link and metadata/sitemap integration. Existing authentic media used temporarily while new source ZIP derivatives are prepared. Final logo, new media, full layout matching and browser QA remain pending. No commerce or new dependencies. Do not enable preview hosting or paid services.
