@@ -36,3 +36,5 @@ button,input,textarea { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+body{background:var(--color-ink);color:var(--color-ivory);--font-body:Verdana, var(--font-inter), Arial,sans-serif;}.site-footer{background:var(--color-ink);color:var(--color-ivory);}

@@ -1,18 +1,3 @@
-import { pageMetadata } from '@/lib/seo';
-import { notFound } from 'next/navigation';
-import Link from 'next/link';
-import { isLocale } from '@/i18n/config';
-import Hero from '@/components/Hero/Hero';
-import EditorialImage from '@/components/EditorialImage/EditorialImage';
-import styles from './Home.module.scss';
-export default async function Page({params}: {params: Promise<{locale:string}>}) {
- const {locale}=await params; if(!isLocale(locale)) notFound(); const el=locale==='el';
- return <><Hero locale={locale}/><section id="identity" className={styles.editorial}>
- <p className={styles.label}>01 / {el?'Η ΤΑΥΤΟΤΗΤΑ':'THE IDENTITY'}</p>
- <h2>{el?'Περισσότερο από ρούχα.':'More than clothing.'}</h2><p>{el?'Τέχνη, street culture και προσωπική έκφραση.':'Art, street culture and individual expression.'}</p>
- <div data-reveal="editorial" className={styles.pair}><EditorialImage src="/images/identity-front.png" fallback="/images/legacy-front.jpg" alt={el?'Φωτογραφία συλλογής GRAVURA':'GRAVURA collection photograph'} className={styles.first}/><EditorialImage src="/images/identity-back.png" fallback="/images/legacy-back.jpg" alt={el?'Editorial φωτογραφία GRAVURA':'GRAVURA editorial photograph'} className={styles.second}/></div>
- <div data-reveal="editorial" className={styles.story}><p className={styles.label}>02 / STREET STORIES</p><EditorialImage src="/images/street-story.png" fallback="/images/legacy-story.jpg" alt={el?'Καλλιτεχνική φωτογραφία GRAVURA':'GRAVURA campaign photograph'} className={styles.storyImage}/><div className={styles.storyCopy}><h2>{el?'Φόρεσε την έκφρασή σου.':'Wear your expression.'}</h2><Link href={'/'+locale+'/lookbook'}>LOOKBOOK →</Link><br/><Link href={'/'+locale+'/about'}>{el?'ΣΧΕΤΙΚΑ ΜΕ ΤΗ GRAVURA':'ABOUT GRAVURA'} →</Link></div></div>
- </section></>;
-}
-
-export async function generateMetadata({params}: {params: Promise<{locale:string}>}) { const {locale}=await params; if(!isLocale(locale)) notFound(); return pageMetadata(locale, ''); }
+import {notFound} from 'next/navigation';import Link from 'next/link';import {isLocale} from '@/i18n/config';import {pageMetadata} from '@/lib/seo';import styles from './Home.module.scss';
+type Props={params:Promise<{locale:string}>};export async function generateMetadata({params}:Props){const {locale}=await params;if(!isLocale(locale))notFound();return pageMetadata(locale,'');}
+export default async function Page({params}:Props){const {locale}=await params;if(!isLocale(locale))notFound();const el=locale==='el';return <article className={styles.home}><section className={styles.campaign}><picture><source media="(max-width:767px)" srcSet="/gravura/hero-mobile.webp"/><img src="/gravura/hero-desktop.webp" alt="GRAVURA campaign" fetchPriority="high"/></picture><div className={styles.caption} data-motion="soft"><p>01 / CAMPAIGN</p><h1>{el?'Περισσότερο από ρούχα.':'More than clothing.'}</h1><Link href={'/'+locale+'/lookbook'}>{el?'ΑΝΑΚΑΛΥΨΕ ΤΟ LOOKBOOK':'EXPLORE LOOKBOOK'} →</Link></div></section><section className={styles.editorial}><div className={styles.pair} data-reveal="editorial"><img src="/gravura/hero-mobile.webp" alt="GRAVURA portrait" loading="lazy"/><div><img src="/gravura/monochrome.webp" alt="GRAVURA monochrome editorial" loading="lazy"/><h2>{el?'Φόρεσε την έκφρασή σου.':'Wear your expression.'}</h2></div></div><div className={styles.story} data-reveal="soft"><h2>{el?'Η τέχνη γίνεται ένδυμα.':'Art into clothing.'}</h2><Link href={'/'+locale+'/about'}>{el?'Η ΙΣΤΟΡΙΑ ΜΑΣ':'DISCOVER OUR STORY'} →</Link></div></section></article>;}

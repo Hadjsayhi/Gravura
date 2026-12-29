@@ -28,7 +28,7 @@ export default function Navigation({ locale }: { locale: Locale }) {
     return () => { window.removeEventListener('keydown', escape); desktop.removeEventListener('change', resize); };
   }, [open]);
   const navLinks = () => links.map(({path,label}) => <Link key={path} href={'/'+locale+path} aria-current={suffix===path?'page':undefined} onClick={()=>setOpen(false)}>{label}</Link>);
-  return <header className={styles.header} data-tone={suffix==='/about'?'light':'dark'} data-home={suffix===''?'true':'false'}>
+  return <header className={styles.header} data-tone={'dark'} data-home={suffix===''?'true':'false'}>
     <a className={styles.skip} href="#main">{locale==='el'?'Μετάβαση στο περιεχόμενο':'Skip to content'}</a>
     <div className={styles.inner}>
       <Logo locale={locale}/>

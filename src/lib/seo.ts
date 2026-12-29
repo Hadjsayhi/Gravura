@@ -11,7 +11,7 @@ export function pageMetadata(locale: 'en'|'el', route: Route): Metadata {
  const url = '/'+locale+route;
  return { metadataBase: new URL(siteUrl), title, description,
  alternates: { canonical: url, languages: { en:'/en'+route, el:'/el'+route, 'x-default':'/en'+route } },
- openGraph: { type:'website', siteName:'GRAVURA', title, description, url, locale:locale==='el'?'el_GR':'en_US', alternateLocale:[locale==='el'?'en_US':'el_GR'], images:[{url:'/images/editorial-04.png',alt:'GRAVURA editorial'}] },
- twitter:{card:'summary_large_image',title,description,images:['/images/editorial-04.png']},
+ openGraph: { type:'website', siteName:'GRAVURA', title, description, url, locale:locale==='el'?'el_GR':'en_US', alternateLocale:[locale==='el'?'en_US':'el_GR'], images:[{url:'/gravura/hero-desktop.webp',alt:'GRAVURA editorial'}] },
+ twitter:{card:'summary_large_image',title,description,images:['/gravura/hero-desktop.webp']},
  robots:{index:false,follow:true} };
 }
