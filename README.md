@@ -31,3 +31,6 @@ Cinematic Identity across Home, Lookbook, About and Contact; Hybrid Editorial & 
 
 ## Approved assets integration
 All 14 uploaded assets organized in public/gravura using original Git blobs. Authentic logo, campaign stills, collection and community photos integrated across the redesigned dark Home, Lookbook and About. Founder story adapted bilingually. New video files not yet supplied to repository; still hero intentionally temporary. Contact uses shared dark shell and logo. Browser visual QA pending.
+
+## Collection refinement
+Restored original campaign video above new editorial stills. Renamed Lookbook to Collection with legacy redirect, bilingual metadata, categorized gallery and native fullscreen-style modal with keyboard navigation. Contact header logo trial Soft Lilac. Gallery uses all 13 uploaded derivatives; additional original photos and separate brand symbol still require asset transfer. No new dependencies.

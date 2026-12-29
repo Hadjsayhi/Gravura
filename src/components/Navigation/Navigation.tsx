@@ -13,7 +13,7 @@ export default function Navigation({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLElement>(null);
-  const links = [{ path: '', label: t.home }, { path: '/lookbook', label: 'LOOKBOOK' }, { path: '/about', label: t.about }, { path: '/contact', label: t.contact }];
+  const links = [{ path: '', label: t.home }, { path: '/collection', label: 'COLLECTION' }, { path: '/about', label: t.about }, { path: '/contact', label: t.contact }];
   useEffect(() => { setOpen(false); }, [pathname]);
   useEffect(() => {
     if (!open) return;
@@ -31,7 +31,7 @@ export default function Navigation({ locale }: { locale: Locale }) {
   return <header className={styles.header} data-tone={'dark'} data-home={suffix===''?'true':'false'}>
     <a className={styles.skip} href="#main">{locale==='el'?'Μετάβαση στο περιεχόμενο':'Skip to content'}</a>
     <div className={styles.inner}>
-      <Logo locale={locale}/>
+      <Logo locale={locale} lilac={suffix==='/contact'}/>
       <div className={styles.controls}>
         <nav className={styles.desktop} aria-label={locale==='el'?'Κύρια πλοήγηση':'Main navigation'}>{navLinks()}</nav>
         <nav className={styles.languages} aria-label={locale==='el'?'Γλώσσα':'Language'}>
